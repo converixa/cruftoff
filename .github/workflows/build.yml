@@ -13,7 +13,7 @@ permissions:
 jobs:
   test:
     name: test (${{ matrix.os }})
-    runs-on: self-hosted
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -37,7 +37,7 @@ jobs:
   package:
     name: build released platforms
     needs: test
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -67,7 +67,7 @@ jobs:
     name: release
     needs: package
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write # to create the tag and the release
