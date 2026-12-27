@@ -89,3 +89,7 @@ A push to `main` also publishes a release when its version is new. To release:
 The workflow creates the tag `v0.2.0` and a release with one archive per platform
 and a `SHA256SUMS` file. If the tag already exists, no release is made. Versions
 with a suffix, such as `0.2.0-beta.1`, are marked as pre-releases.
+
+If GitHub has no free machine for a job, [retry.yml](.github/workflows/retry.yml)
+re-runs that job automatically, up to 10 attempts in all. Real build and test
+failures are not retried.
