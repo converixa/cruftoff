@@ -1,0 +1,43 @@
+# Re-runs a build whose jobs never got a machine from GitHub, which happens when
+# macOS machines are in short supply. Real build and test failures are not
+# retried. GitHub only uses this file from the main branch.
+name: retry
+
+on:
+  workflow_run:
+    workflows: [build]
+    types: [completed]
+
+permissions:
+  actions: write # to re-run the build
+  checks: read # to read why a job failed
+
+jobs:
+  retry:
+    # Each attempt waits about 15 minutes for a machine, so 10 take 2.5 hours.
+    if: github.event.workflow_run.conclusion != 'success' && github.event.workflow_run.run_attempt < 10
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+    steps:
+      - name: Re-run if no machine was available
+        run: |
+          jobs=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs?per_page=100" \
+            --jq '.jobs[] | select(.conclusion != "success" and .conclusion != "skipped") | .id')
+          if [[ -z $jobs ]]; then
+            echo "No failed jobs found."
+            exit 0
+          fi
+          for id in $jobs; do
+            messages=$(gh api "repos/$GH_REPO/check-runs/$id/annotations" --jq '.[].message')
+            if [[ $messages != *"not acquired by Runner"* && $messages != *"lost communication with the server"* ]]; then
+              echo "Job $id failed for another reason, so the build is not retried."
+              exit 0
+            fi
+          done
+          echo "No machine was available on attempt $ATTEMPT. Trying again."
+          gh run rerun "$RUN_ID" --failed
