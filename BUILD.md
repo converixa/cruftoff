@@ -4,8 +4,8 @@ You need [Go](https://go.dev/dl/) 1.23 or later, and Git to fetch the source.
 There are no other dependencies.
 
 ```sh
-git clone https://github.com/converixa/lang-project-cleaner.git
-cd lang-project-cleaner
+git clone https://github.com/converixa/cruftoff.git
+cd cruftoff
 ```
 
 ## macOS and Linux

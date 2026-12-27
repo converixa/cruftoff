@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/converixa/lang-project-cleaner/internal/disk"
-	"github.com/converixa/lang-project-cleaner/internal/project"
+	"github.com/converixa/cruftoff/internal/disk"
+	"github.com/converixa/cruftoff/internal/project"
 )
 
 // Status is the outcome of cleaning one project.

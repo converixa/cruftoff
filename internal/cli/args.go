@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/converixa/lang-project-cleaner/internal/project"
+	"github.com/converixa/cruftoff/internal/project"
 )
 
 type options struct {

@@ -2,7 +2,7 @@
 
 # cruftoff
 
-[![build](https://github.com/converixa/lang-project-cleaner/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/converixa/lang-project-cleaner/actions/workflows/build.yml?query=branch%3Amain)
+[![build](https://github.com/converixa/cruftoff/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/converixa/cruftoff/actions/workflows/build.yml?query=branch%3Amain)
 
 `cruftoff` finds software projects under a folder and cleans their build output
 with each language's own tools, such as `mvn clean` or `cargo clean`. It runs on
@@ -16,7 +16,7 @@ Windows, macOS and Linux as a single program.
 ## Install
 
 Download the archive for your system from the
-[latest release](https://github.com/converixa/lang-project-cleaner/releases/latest),
+[latest release](https://github.com/converixa/cruftoff/releases/latest),
 unpack it, and put the program in a folder on your `PATH`. On macOS, choose
 `darwin-arm64` for Apple silicon or `darwin-amd64` for Intel. `SHA256SUMS` lists
 the checksums.
@@ -27,7 +27,7 @@ run `xattr -d com.apple.quarantine cruftoff` in its folder.
 Or, with Go 1.23 or later:
 
 ```sh
-go install github.com/converixa/lang-project-cleaner/cmd/cruftoff@latest
+go install github.com/converixa/cruftoff/cmd/cruftoff@latest
 ```
 
 To build it from source, see [BUILD.md](BUILD.md).
@@ -138,7 +138,7 @@ goes to `cruftoff/logs` in your user cache folder. The path is always printed.
 
 `cruftoff` is developed and maintained by Converixa.
 
-- **Bugs and ideas:** open a [GitHub issue](https://github.com/converixa/lang-project-cleaner/issues).
+- **Bugs and ideas:** open a [GitHub issue](https://github.com/converixa/cruftoff/issues).
 - **Security problems and other enquiries:** email [info@converixa.com](mailto:info@converixa.com). 
   Please do not report security problems in public issues.
 

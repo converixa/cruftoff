@@ -29,7 +29,7 @@ func main() {
 func build(args []string) error {
 	ldflags := "-s -w"
 	if len(args) > 0 {
-		ldflags += " -X github.com/converixa/lang-project-cleaner/internal/cli.Version=" + args[0]
+		ldflags += " -X github.com/converixa/cruftoff/internal/cli.Version=" + args[0]
 	}
 	for _, platform := range platforms {
 		system, arch, _ := strings.Cut(platform, "/")

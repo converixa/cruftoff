@@ -15,15 +15,15 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/converixa/lang-project-cleaner/internal/cleaner"
-	"github.com/converixa/lang-project-cleaner/internal/disk"
-	"github.com/converixa/lang-project-cleaner/internal/project"
-	"github.com/converixa/lang-project-cleaner/internal/runlog"
+	"github.com/converixa/cruftoff/internal/cleaner"
+	"github.com/converixa/cruftoff/internal/disk"
+	"github.com/converixa/cruftoff/internal/project"
+	"github.com/converixa/cruftoff/internal/runlog"
 )
 
 // Version is the release version. Release builds may override it with
-// -ldflags "-X github.com/converixa/lang-project-cleaner/internal/cli.Version=1.2.3".
-var Version = "0.1.0"
+// -ldflags "-X github.com/converixa/cruftoff/internal/cli.Version=1.2.3".
+var Version = "0.1.1"
 
 // listLimit is the largest number of projects listed one by one. Above it,
 // only a count per language is shown.

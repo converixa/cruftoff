@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/converixa/lang-project-cleaner/internal/project"
+	"github.com/converixa/cruftoff/internal/project"
 )
 
 func write(t *testing.T, root string, names ...string) {
