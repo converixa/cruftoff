@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/converixa/lang-project-cleaner/internal/project"
+	"github.com/converixa/cruftoff/internal/project"
 )
 
 // generated lists what may be deleted for projects without a native clean.

@@ -5,7 +5,7 @@ package main
 import (
 	"os"
 
-	"github.com/converixa/lang-project-cleaner/internal/cli"
+	"github.com/converixa/cruftoff/internal/cli"
 )
 
 func main() {

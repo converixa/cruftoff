@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/converixa/lang-project-cleaner/internal/cleaner"
-	"github.com/converixa/lang-project-cleaner/internal/disk"
+	"github.com/converixa/cruftoff/internal/cleaner"
+	"github.com/converixa/cruftoff/internal/disk"
 )
 
 // Log is an open log file. Entries are written as projects finish, so an

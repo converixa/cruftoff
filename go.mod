@@ -1,3 +1,3 @@
-module github.com/converixa/lang-project-cleaner
+module github.com/converixa/cruftoff
 
 go 1.23

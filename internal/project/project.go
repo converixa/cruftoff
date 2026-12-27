@@ -9,7 +9,7 @@ import (
 
 // ToolModule is the Go module path of this tool. A project declaring it is the
 // tool's own source and is never cleaned.
-const ToolModule = "github.com/converixa/lang-project-cleaner"
+const ToolModule = "github.com/converixa/cruftoff"
 
 // Kind identifies the build system of a project.
 type Kind string
