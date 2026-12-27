@@ -1,0 +1,24 @@
+# Built programs. The leading slashes matter: a plain "cruftoff" would also
+# ignore the source folder cmd/cruftoff.
+/cruftoff
+/cruftoff-*
+/build
+/cmd/cruftoff/cruftoff
+/scripts/build/build
+*.exe
+
+# Build, package and release output
+/bin/
+/dist/
+/release/
+
+# Test programs and profiles
+*.test
+*.prof
+*.out
+
+# Log files, including the run logs written beside the program
+logs/
+*.log
+
+.DS_Store
